@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StageCam — Plateforme de stage au Cameroun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <span> +237 6XX XXX XXX</span>
+      <span> contact@stagecam.cm</span>
+      <span> Yaoundé, Cameroun</span>
+    </div>
+    <div class="topbar-right">
+      <a href="#">Aide</a>
+      <a href="#">Espace Entreprises</a>
+      <a href="#">À propos</a>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">Stage<span>Cam</span></a>
+    <div class="nav-links">
+      <a href="offres.html">Offres de stage</a>
+      <a href="#">Entreprises</a>
+      <a href="#">Conseils carrière</a>
+      <a href="profil.html" class="btn-nav">Mon profil</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-bg-shape"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-eyebrow-dot"></span>
+        🎓 N°1 des plateformes de stage au Cameroun
+      </div>
+      <h1>Trouve le stage<br/><em>qui te lance.</em></h1>
+      <p class="hero-sub">Des milliers d'offres de stage vérifiées dans toutes les villes du Cameroun — Yaoundé, Douala, Bafoussam et plus encore.</p>
+      <form class="search-bar" onsubmit="handleSearch(event)">
+        <div class="search-field">
+          <span class="search-icon"></span>
+          <input type="text" id="search-input" placeholder="Poste, secteur, entreprise…" />
+        </div>
+        <div class="search-field">
+          <span class="search-icon"></span>
+          <input type="text" id="search-city" placeholder="Yaoundé, Douala…" />
+        </div>
+        <button type="submit" class="btn-search">Rechercher</button>
+      </form>
+      <div class="hero-tags">
+        <span>Populaire :</span>
+        <a href="offres.html?q=marketing">Marketing</a>
+        <a href="offres.html?secteur=tech">Informatique</a>
+        <a href="offres.html?secteur=finance">Finance</a>
+        <a href="offres.html?secteur=design">Design</a>
+        <a href="offres.html?secteur=rh">RH</a>
+      </div>
+      <div class="hero-stat-block">
+        <div class="stat"><strong>2 400+</strong><span>offres actives</span></div>
+        <div class="stat"><strong>94%</strong><span>gratifiées</span></div>
+        <div class="stat"><strong>180</strong><span>entreprises</span></div>
+        <div class="stat"><strong>12</strong><span>villes</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-stack">
+        <div class="card-float card-1">
+          <div class="cf-icon"></div>
+          <div>
+            <div class="cf-title">Développeur Front-end</div>
+            <div class="cf-sub">TechNova · Yaoundé · 6 mois</div>
+          </div>
+          <div class="cf-badge new">Nouveau</div>
+        </div>
+        <div class="card-float card-2">
+          <div class="cf-icon"></div>
+          <div>
+            <div class="cf-title">Data Analyst</div>
+            <div class="cf-sub">DataFlow · Douala · 4 mois</div>
+          </div>
+          <div class="cf-badge">Gratifié</div>
+        </div>
+        <div class="card-float card-3">
+          <div class="cf-icon"></div>
+          <div>
+            <div class="cf-title">UX Designer</div>
+            <div class="cf-sub">Designly · Remote · 3 mois</div>
+          </div>
+          <div class="cf-badge hot">Urgent</div>
+        </div>
+        <div class="card-float card-4">
+          <div class="cf-icon"></div>
+          <div>
+            <div class="cf-title">Analyste Financier</div>
+            <div class="cf-sub">CapitalSense · Douala · 6 mois</div>
+          </div>
+          <div class="cf-badge">700 €/mois</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="partenaires">
+    <p class="partenaires-label">Ils font confiance à StageCam</p>
+    <div class="partenaires-list">
+      <div class="partenaire-logo">TechNova</div>
+      <div class="partenaire-logo">CapitalSense</div>
+      <div class="partenaire-logo">BrandPulse</div>
+      <div class="partenaire-logo">DataFlow</div>
+      <div class="partenaire-logo">LexGroup</div>
+      <div class="partenaire-logo">Designly</div>
+      <div class="partenaire-logo">CloudStack</div>
+      <div class="partenaire-logo">PeopleFirst</div>
+    </div>
+  </section>
+
+  <section class="secteurs">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Explorer par secteur</h2>
+        <p class="section-subtitle">Retrouvez les meilleures offres par domaine d'activité</p>
+      </div>
+      <a href="offres.html" class="see-all">Voir tous les secteurs →</a>
+    </div>
+    <div class="secteurs-grid">
+      <a href="offres.html?secteur=tech" class="secteur-card"><span class="sec-emoji"></span><span class="sec-name">Tech & Dev</span><span class="sec-count">480 offres</span></a>
+      <a href="offres.html?secteur=marketing" class="secteur-card"><span class="sec-emoji"></span><span class="sec-name">Marketing</span><span class="sec-count">320 offres</span></a>
+      <a href="offres.html?secteur=finance" class="secteur-card"><span class="sec-emoji"></span><span class="sec-name">Finance</span><span class="sec-count">210 offres</span></a>
+      <a href="offres.html?secteur=design" class="secteur-card"><span class="sec-emoji"></span><span class="sec-name">Design / UX</span><span class="sec-count">195 offres</span></a>
+      <a href="offres.html?secteur=rh" class="secteur-card"><span class="sec-emoji"></span><span class="sec-name">RH</span><span class="sec-count">160 offres</span></a>
+      <a href="offres.html?secteur=juridique" class="secteur-card"><span class="sec-emoji"></span><span class="sec-name">Juridique</span><span class="sec-count">130 offres</span></a>
+      <a href="offres.html?secteur=sante" class="secteur-card"><span class="sec-emoji"></span><span class="sec-name">Santé</span><span class="sec-count">115 offres</span></a>
+      <a href="offres.html" class="secteur-card secteur-more"><span class="sec-emoji"></span><span class="sec-name">Voir tout</span><span class="sec-count">+20 secteurs</span></a>
+    </div>
+  </section>
+
+  <section class="how-it-works">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Comment ça marche ?</h2>
+        <p class="section-subtitle">Trouvez votre stage en 3 étapes simples</p>
+      </div>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-number">01</div>
+        <div class="step-icon"></div>
+        <h3>Créez votre profil</h3>
+        <p>Renseignez votre formation, vos compétences et vos disponibilités en moins de 2 minutes.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">02</div>
+        <div class="step-icon"></div>
+        <h3>Recherchez une offre</h3>
+        <p>Filtrez parmi des milliers d'offres vérifiées selon votre secteur, ville et durée souhaitée.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">03</div>
+        <div class="step-icon"></div>
+        <h3>Postulez directement</h3>
+        <p>Envoyez votre candidature en un clic. CV et lettre de motivation transmis directement à l'entreprise.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="recent-offres">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Offres récentes</h2>
+        <p class="section-subtitle">Les dernières opportunités publiées ce mois-ci</p>
+      </div>
+      <a href="offres.html" class="see-all">Voir toutes les offres →</a>
+    </div>
+    <div class="offres-preview" id="offres-preview"></div>
+  </section>
+
+  <section class="villes-section">
+    <h2 class="section-title">Stages par ville</h2>
+    <p class="section-subtitle">Trouvez un stage près de chez vous</p>
+    <div class="villes-grid">
+      <a href="offres.html?ville=yaoundé" class="ville-card"><span class="ville-flag"></span><strong>Yaoundé</strong><span>340 offres</span></a>
+      <a href="offres.html?ville=douala" class="ville-card"><span class="ville-flag"></span><strong>Douala</strong><span>520 offres</span></a>
+      <a href="offres.html?ville=bafoussam" class="ville-card"><span class="ville-flag"></span><strong>Bafoussam</strong><span>85 offres</span></a>
+      <a href="offres.html?ville=garoua" class="ville-card"><span class="ville-flag"></span><strong>Garoua</strong><span>60 offres</span></a>
+      <a href="offres.html?ville=bamenda" class="ville-card"><span class="ville-flag"></span><strong>Bamenda</strong><span>45 offres</span></a>
+      <a href="offres.html" class="ville-card ville-more"><span class="ville-flag"></span><strong>Autres villes</strong><span>+7 régions</span></a>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="cta-inner">
+      <div class="cta-badge"> Gratuit pour les étudiants</div>
+      <h2>Prêt à trouver ton stage ?</h2>
+      <p>Crée ton profil en 2 minutes et accède à toutes les offres vérifiées.</p>
+      <div class="cta-buttons">
+        <a href="profil.html" class="btn-cta">Créer mon profil</a>
+        <a href="offres.html" class="btn-cta-outline">Voir les offres</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-full">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo footer-logo-text">Stage<span>Cam</span></div>
+        <p class="footer-tagline">La première plateforme dédiée aux stages étudiants au Cameroun. Offres vérifiées, entreprises certifiées.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn">in</a>
+          <a href="#" class="social-btn">fb</a>
+          <a href="#" class="social-btn">tw</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Étudiants</h4>
+        <a href="offres.html">Toutes les offres</a>
+        <a href="profil.html">Mon profil</a>
+        <a href="#">Guide du stagiaire</a>
+        <a href="#">Conseils CV</a>
+        <a href="#">Forum étudiant</a>
+      </div>
+      <div class="footer-col">
+        <h4>Entreprises</h4>
+        <a href="#">Publier une offre</a>
+        <a href="#">Espace recruteur</a>
+        <a href="#">Nos tarifs</a>
+        <a href="#">Partenaires</a>
+      </div>
+      <div class="footer-col">
+        <h4>StageCam</h4>
+        <a href="#">À propos</a>
+        <a href="#">Contact</a>
+        <a href="#">Mentions légales</a>
+        <a href="#">Confidentialité</a>
+      </div>
+    </div>
+    <div class="footer-bottom-bar">
+      <p>© 2025 StageCam — Plateforme de stage au Cameroun. Toutes les offres sont vérifiées.</p>
+      <span class="footer-cm">🇨🇲 Made in Cameroon</span>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/offres.js"></script>
+  <script>
+    function handleSearch(e) {
+      e.preventDefault();
+      const q = document.getElementById('search-input').value;
+      const city = document.getElementById('search-city').value;
+      window.location.href = `offres.html?q=${encodeURIComponent(q)}&ville=${encodeURIComponent(city)}`;
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('offres-preview');
+      const preview = offresData.slice(0, 3);
+      container.innerHTML = preview.map(o => renderCardMini(o)).join('');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offres de stage — StageCam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <span> +237 6XX XXX XXX</span>
+      <span> contact@stagecam.cm</span>
+      <span> Yaoundé, Cameroun</span>
+    </div>
+    <div class="topbar-right">
+      <a href="#">Aide</a>
+      <a href="#">Espace Entreprises</a>
+      <a href="#">À propos</a>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">Stage<span>Cam</span></a>
+    <div class="nav-links">
+      <a href="offres.html" class="active">Offres de stage</a>
+      <a href="#">Entreprises</a>
+      <a href="#">Conseils carrière</a>
+      <a href="profil.html" class="btn-nav">Mon profil</a>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="page-header-inner">
+      <div>
+        <h1>Offres de stage</h1>
+        <p id="result-count">Chargement des offres…</p>
+      </div>
+      <div class="page-header-actions">
+        <span class="header-badge">Alertes email</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="offres-layout">
+
+    <aside class="filters-sidebar">
+      <div class="filters-header">
+        <span class="filters-title">Filtres</span>
+        <button class="btn-reset-sm" onclick="resetFilters()">Réinitialiser</button>
+      </div>
+
+      <div class="filter-block">
+        <h3>🔍 Recherche</h3>
+        <div class="filter-search">
+          <input type="text" id="filter-q" placeholder="Mot-clé, poste, entreprise…" />
+        </div>
+      </div>
+
+      <div class="filter-block">
+        <h3>Localisation</h3>
+        <input type="text" id="filter-ville" placeholder="Yaoundé, Douala…" />
+        <label class="checkbox-label" style="margin-top:10px;">
+          <input type="checkbox" id="filter-remote" />
+          <span>Remote uniquement</span>
+        </label>
+      </div>
+
+      <div class="filter-block">
+        <h3>⏱ Durée</h3>
+        <div class="filter-options" id="filter-duree">
+          <label class="radio-label"><input type="radio" name="duree" value="all" checked /> Toutes durées</label>
+          <label class="radio-label"><input type="radio" name="duree" value="1-2" /> 1–2 mois</label>
+          <label class="radio-label"><input type="radio" name="duree" value="3-4" /> 3–4 mois</label>
+          <label class="radio-label"><input type="radio" name="duree" value="5-6" /> 5–6 mois</label>
+        </div>
+      </div>
+
+      <div class="filter-block">
+        <h3>Secteur</h3>
+        <div class="filter-options" id="filter-secteur">
+          <label class="checkbox-label"><input type="checkbox" value="tech" /> Tech & Dev</label>
+          <label class="checkbox-label"><input type="checkbox" value="marketing" /> Marketing</label>
+          <label class="checkbox-label"><input type="checkbox" value="finance" /> Finance</label>
+          <label class="checkbox-label"><input type="checkbox" value="design" /> Design / UX</label>
+          <label class="checkbox-label"><input type="checkbox" value="rh" /> Ressources Humaines</label>
+          <label class="checkbox-label"><input type="checkbox" value="juridique" /> Juridique</label>
+          <label class="checkbox-label"><input type="checkbox" value="sante" /> Santé</label>
+        </div>
+      </div>
+
+      <div class="filter-block">
+        <h3>Gratification</h3>
+        <label class="checkbox-label">
+          <input type="checkbox" id="filter-gratifie" />
+          <span>Gratifié uniquement</span>
+        </label>
+      </div>
+
+      <button class="btn-reset" onclick="resetFilters()">↺ Réinitialiser les filtres</button>
+
+      <!-- Info card -->
+      <div class="sidebar-info-card">
+        <div class="sic-icon"></div>
+        <p>Activez les alertes pour être notifié dès qu'une nouvelle offre correspond à vos critères.</p>
+        <a href="#" class="sic-link">Créer une alerte →</a>
+      </div>
+    </aside>
+
+    <main class="offres-main">
+      <div class="sort-bar">
+        <span class="sort-label">Trier par :</span>
+        <select id="sort-select" onchange="applyFilters()">
+          <option value="recent">Plus récents</option>
+          <option value="duree">Durée</option>
+          <option value="alpha">Alphabétique</option>
+        </select>
+        <div class="view-toggle">
+          <button class="view-btn active" id="view-list" onclick="setView('list')" title="Vue liste">☰</button>
+          <button class="view-btn" id="view-grid" onclick="setView('grid')" title="Vue grille">⊞</button>
+        </div>
+      </div>
+      <div class="active-tags" id="active-tags"></div>
+      <div class="offres-list" id="offres-list"></div>
+      <div class="pagination" id="pagination"></div>
+    </main>
+
+  </div>
+
+  <footer class="footer">
+    <div class="footer-logo">Stage<span>Cam</span></div>
+    <p>© 2025 StageCam — Plateforme de stage au Cameroun.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/offres.js"></script>
+  <script>
+    let currentView = 'list';
+    let currentPage = 1;
+    const PER_PAGE = 8;
+
+    function setView(v) {
+      currentView = v;
+      document.getElementById('offres-list').className = `offres-list ${v === 'grid' ? 'grid-view' : ''}`;
+      document.getElementById('view-list').classList.toggle('active', v === 'list');
+      document.getElementById('view-grid').classList.toggle('active', v === 'grid');
+    }
+
+    function getFilters() {
+      const q = document.getElementById('filter-q').value.toLowerCase();
+      const ville = document.getElementById('filter-ville').value.toLowerCase();
+      const remote = document.getElementById('filter-remote').checked;
+      const gratifie = document.getElementById('filter-gratifie').checked;
+      const duree = document.querySelector('input[name="duree"]:checked').value;
+      const secteurs = [...document.querySelectorAll('#filter-secteur input:checked')].map(i => i.value);
+      return { q, ville, remote, gratifie, duree, secteurs };
+    }
+
+    function applyFilters() {
+      currentPage = 1;
+      const f = getFilters();
+      let results = offresData.filter(o => {
+  if (f.q && !o.titre.toLowerCase().includes(f.q) && !o.entreprise.toLowerCase().includes(f.q)) return false;
+  if (f.ville && !(o.ville || '').toLowerCase().includes(f.ville)) return false;
+  if (f.gratifie && !o.remuneration) return false;
+  if (f.secteurs.length && !f.secteurs.includes(o.domaine)) return false;
+  return true;
+      });
+      const sort = document.getElementById('sort-select').value;
+      if (sort === 'alpha') results.sort((a, b) => a.titre.localeCompare(b.titre));
+      else if (sort === 'duree') results.sort((a, b) => a.duree_mois - b.duree_mois);
+      renderOffres(results);
+      renderActiveTags(f);
+    }
+
+    function renderActiveTags(f) {
+      const container = document.getElementById('active-tags');
+      let tags = [];
+      if (f.q) tags.push(`<span class="active-tag">${f.q} <button onclick="clearFilter('q')">×</button></span>`);
+      if (f.ville) tags.push(`<span class="active-tag">${f.ville} <button onclick="clearFilter('ville')">×</button></span>`);
+      if (f.remote) tags.push(`<span class="active-tag">Remote <button onclick="clearFilter('remote')">×</button></span>`);
+      if (f.gratifie) tags.push(`<span class="active-tag">Gratifié <button onclick="clearFilter('gratifie')">×</button></span>`);
+      f.secteurs.forEach(s => tags.push(`<span class="active-tag">${s} <button onclick="clearSecteur('${s}')">×</button></span>`));
+      container.innerHTML = tags.join('');
+    }
+
+    function clearFilter(field) {
+      if (field === 'q') document.getElementById('filter-q').value = '';
+      if (field === 'ville') document.getElementById('filter-ville').value = '';
+      if (field === 'remote') document.getElementById('filter-remote').checked = false;
+      if (field === 'gratifie') document.getElementById('filter-gratifie').checked = false;
+      applyFilters();
+    }
+
+    function clearSecteur(val) {
+      const cb = document.querySelector(`#filter-secteur input[value="${val}"]`);
+      if (cb) cb.checked = false;
+      applyFilters();
+    }
+
+    function renderOffres(results) {
+      const container = document.getElementById('offres-list');
+      const countEl = document.getElementById('result-count');
+      countEl.textContent = `${results.length} offre${results.length > 1 ? 's' : ''} trouvée${results.length > 1 ? 's' : ''}`;
+      const start = (currentPage - 1) * PER_PAGE;
+      const page = results.slice(start, start + PER_PAGE);
+      if (!page.length) {
+        container.innerHTML = `<div class="empty-state"><span></span><p>Aucune offre ne correspond à vos critères.</p><button class="btn-search" onclick="resetFilters()">Réinitialiser les filtres</button></div>`;
+        document.getElementById('pagination').innerHTML = '';
+        return;
+      }
+      container.innerHTML = page.map(o => renderCard(o)).join('');
+      renderPagination(results.length);
+    }
+
+    function renderPagination(total) {
+      const pages = Math.ceil(total / PER_PAGE);
+      const el = document.getElementById('pagination');
+      if (pages <= 1) { el.innerHTML = ''; return; }
+      let html = '';
+      if (currentPage > 1) html += `<button class="page-btn" onclick="goPage(${currentPage-1})">‹</button>`;
+      for (let i = 1; i <= pages; i++) {
+        html += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="goPage(${i})">${i}</button>`;
+      }
+      if (currentPage < pages) html += `<button class="page-btn" onclick="goPage(${currentPage+1})">›</button>`;
+      el.innerHTML = html;
+    }
+
+    function goPage(n) {
+      currentPage = n;
+      applyFilters();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetFilters() {
+      document.getElementById('filter-q').value = '';
+      document.getElementById('filter-ville').value = '';
+      document.getElementById('filter-remote').checked = false;
+      document.getElementById('filter-gratifie').checked = false;
+      document.querySelector('input[name="duree"][value="all"]').checked = true;
+      document.querySelectorAll('#filter-secteur input').forEach(i => i.checked = false);
+      applyFilters();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      let offresData = [];
+
+document.addEventListener('DOMContentLoaded', async () => {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('q')) document.getElementById('filter-q').value = params.get('q');
+  if (params.get('ville')) document.getElementById('filter-ville').value = params.get('ville');
+  if (params.get('secteur')) {
+    const cb = document.querySelector(`#filter-secteur input[value="${params.get('secteur')}"]`);
+    if (cb) cb.checked = true;
+  }
+
+  document.getElementById('result-count').textContent = 'Chargement des offres…';
+  offresData = await chargerOffres();
+
+  document.getElementById('filter-q').addEventListener('input', applyFilters);
+  document.getElementById('filter-ville').addEventListener('input', applyFilters);
+  document.getElementById('filter-remote').addEventListener('change', applyFilters);
+  document.getElementById('filter-gratifie').addEventListener('change', applyFilters);
+  document.querySelectorAll('input[name="duree"]').forEach(r => r.addEventListener('change', applyFilters));
+  document.querySelectorAll('#filter-secteur input').forEach(i => i.addEventListener('change', applyFilters));
+  applyFilters();
+    });
+  </script>
+</body>
+</html>

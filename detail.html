@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Détail de l'offre — StageCam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <span> +237 6XX XXX XXX</span>
+      <span> contact@stagecam.cm</span>
+      <span> Yaoundé, Cameroun</span>
+    </div>
+    <div class="topbar-right">
+      <a href="#">Aide</a>
+      <a href="#">Espace Entreprises</a>
+      <a href="#">À propos</a>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">Stage<span>Cam</span></a>
+    <div class="nav-links">
+      <a href="offres.html">Offres de stage</a>
+      <a href="#">Entreprises</a>
+      <a href="#">Conseils carrière</a>
+      <a href="profil.html" class="btn-nav">Mon profil</a>
+    </div>
+  </nav>
+
+  <div class="breadcrumb">
+    <a href="index.html">Accueil</a>
+    <span class="breadcrumb-sep">›</span>
+    <a href="offres.html">Offres</a>
+    <span class="breadcrumb-sep">›</span>
+    <span id="breadcrumb-title">Détail</span>
+  </div>
+
+  <div class="detail-layout" id="detail-content">
+    <div class="loading">Chargement de l'offre…</div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-logo">Stage<span>Cam</span></div>
+    <p>© 2025 StageCam — Plateforme de stage au Cameroun.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/offres.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const id = parseInt(params.get('id'));
+      const offre = offresData.find(o => o.id === id);
+      const container = document.getElementById('detail-content');
+
+      if (!offre) {
+        container.innerHTML = `<div class="empty-state"><span></span><p>Offre introuvable ou expirée.</p><a href="offres.html" class="btn-search">Voir toutes les offres</a></div>`;
+        return;
+      }
+
+      document.title = `${offre.titre} — StageCam`;
+      document.getElementById('breadcrumb-title').textContent = offre.titre;
+      const favoris = JSON.parse(localStorage.getItem('favoris') || '[]');
+      const isFavori = favoris.includes(offre.id);
+
+      container.innerHTML = `
+        <main class="detail-main">
+          <div class="detail-header">
+            <div class="detail-company-logo">${offre.entreprise.charAt(0)}</div>
+            <div class="detail-header-info">
+              <div class="detail-tags-row">
+                ${offre.nouveau ? '<span class="cf-badge new">Nouveau</span>' : ''}
+                ${offre.urgent ? '<span class="cf-badge hot">Urgent</span>' : ''}
+                ${offre.gratifie ? '<span class="cf-badge gratifie">Gratifié</span>' : ''}
+              </div>
+              <h1>${offre.titre}</h1>
+              <div class="detail-meta">
+                <span>${offre.entreprise}</span>
+                <span>${offre.ville}</span>
+                <span> ${offre.duree_mois} mois</span>
+                <span> Début : ${offre.debut}</span>
+                <span> ${offre.secteur_label}</span>
+              </div>
+            </div>
+            <button class="btn-favori ${isFavori ? 'active' : ''}" id="btn-favori" onclick="toggleFavori(${offre.id})">
+              ${isFavori ? 'Sauvegardé' : 'Sauvegarder'}
+            </button>
+          </div>
+
+          <div class="detail-body">
+            <section class="detail-section">
+              <h2>À propos du stage</h2>
+              <p>${offre.description}</p>
+            </section>
+            <section class="detail-section">
+              <h2>Missions principales</h2>
+              <ul class="detail-list">
+                ${offre.missions.map(m => `<li>${m}</li>`).join('')}
+              </ul>
+            </section>
+            <section class="detail-section">
+              <h2>Profil recherché</h2>
+              <ul class="detail-list">
+                ${offre.profil.map(p => `<li>${p}</li>`).join('')}
+              </ul>
+            </section>
+            <section class="detail-section">
+              <h2>Compétences requises</h2>
+              <div class="skills-tags">
+                ${offre.competences.map(c => `<span class="skill-tag">${c}</span>`).join('')}
+              </div>
+            </section>
+          </div>
+        </main>
+
+        <aside class="detail-sidebar">
+          <div class="sidebar-card sidebar-apply">
+            <h3>Postuler à cette offre</h3>
+            <div class="sidebar-info">
+              <div class="info-row"><span> Date limite</span><strong>${offre.date_limite}</strong></div>
+              <div class="info-row"><span> Gratification</span><strong>${offre.gratifie ? offre.gratification + ' €/mois' : 'Non précisé'}</strong></div>
+              <div class="info-row"><span> Lieu</span><strong>${offre.ville}</strong></div>
+              <div class="info-row"><span>⏱ Durée</span><strong>${offre.duree_mois} mois</strong></div>
+              <div class="info-row"><span> Début</span><strong>${offre.debut}</strong></div>
+            </div>
+            <a href="mailto:${offre.contact}" class="btn-postuler"> Postuler maintenant</a>
+            <p class="sidebar-hint">Joignez votre CV + lettre de motivation</p>
+          </div>
+
+          <div class="sidebar-card sidebar-company">
+            <h3> L'entreprise</h3>
+            <div class="company-logo-big">${offre.entreprise.charAt(0)}</div>
+            <strong>${offre.entreprise}</strong>
+            <p>${offre.secteur_label}</p>
+          </div>
+
+          <div class="sidebar-card">
+            <h3>Offres similaires</h3>
+            <div id="similar-offres"></div>
+          </div>
+
+          <div class="sidebar-card sidebar-share">
+            <h3> Partager cette offre</h3>
+            <div class="share-buttons">
+              <button class="share-btn" onclick="navigator.clipboard.writeText(window.location.href); this.textContent='✅ Copié !'">📋 Copier le lien</button>
+            </div>
+          </div>
+        </aside>
+      `;
+
+      const similar = offresData.filter(o => o.secteur === offre.secteur && o.id !== offre.id).slice(0, 3);
+      document.getElementById('similar-offres').innerHTML = similar.map(o => `
+        <a href="detail.html?id=${o.id}" class="similar-card">
+          <strong>${o.titre}</strong>
+          <span>${o.entreprise} · ${o.ville}</span>
+        </a>
+      `).join('') || '<p class="sidebar-hint">Aucune offre similaire.</p>';
+    });
+
+    function toggleFavori(id) {
+      let favoris = JSON.parse(localStorage.getItem('favoris') || '[]');
+      const btn = document.getElementById('btn-favori');
+      if (favoris.includes(id)) {
+        favoris = favoris.filter(f => f !== id);
+        btn.textContent = 'Sauvegarder';
+        btn.classList.remove('active');
+      } else {
+        favoris.push(id);
+        btn.textContent = ' Sauvegardé';
+        btn.classList.add('active');
+      }
+      localStorage.setItem('favoris', JSON.stringify(favoris));
+    }
+  </script>
+</body>
+</html>

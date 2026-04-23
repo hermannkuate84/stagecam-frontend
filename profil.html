@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mon profil — StageCam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <span> +237 6XX XXX XXX</span>
+      <span> contact@stagecam.cm</span>
+      <span> Yaoundé, Cameroun</span>
+    </div>
+    <div class="topbar-right">
+      <a href="#">Aide</a>
+      <a href="#">Espace Entreprises</a>
+      <a href="#">À propos</a>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">Stage<span>Cam</span></a>
+    <div class="nav-links">
+      <a href="offres.html">Offres de stage</a>
+      <a href="#">Entreprises</a>
+      <a href="#">Conseils carrière</a>
+      <a href="profil.html" class="btn-nav active">Mon profil</a>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="page-header-inner">
+      <div>
+        <h1>Mon profil</h1>
+        <p>Complète ton profil pour postuler plus vite et obtenir des recommandations personnalisées.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="profil-layout">
+
+    <section class="profil-form-section">
+
+      <!-- Carte profil -->
+      <div class="profil-card">
+        <div class="profil-avatar" id="avatar-display">?</div>
+        <h2 id="profil-name-display">Mon profil</h2>
+        <span class="profil-completion" id="completion-badge">0% complété</span>
+        <div class="completion-bar-wrap">
+          <div class="completion-bar" id="completion-bar" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- Infos personnelles -->
+      <div class="form-card">
+        <h3>👤 Informations personnelles</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Prénom</label>
+            <input type="text" id="prenom" placeholder="Votre prénom" />
+          </div>
+          <div class="form-group">
+            <label>Nom</label>
+            <input type="text" id="nom" placeholder="Votre nom" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="email" placeholder="votre@email.com" />
+          </div>
+          <div class="form-group">
+            <label>Téléphone</label>
+            <input type="tel" id="telephone" placeholder="+237 6XX XXX XXX" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Ville de résidence</label>
+          <input type="text" id="ville" placeholder="Yaoundé, Douala, Bafoussam…" />
+        </div>
+      </div>
+
+      <!-- Formation -->
+      <div class="form-card">
+        <h3>🎓 Formation</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>École / Université</label>
+            <input type="text" id="ecole" placeholder="Nom de votre établissement" />
+          </div>
+          <div class="form-group">
+            <label>Niveau d'études</label>
+            <select id="niveau">
+              <option value="">Choisir…</option>
+              <option value="bac2">Bac+2 / BTS / DUT</option>
+              <option value="bac3">Bac+3 / Licence</option>
+              <option value="bac4">Bac+4 / Master 1</option>
+              <option value="bac5">Bac+5 / Master 2</option>
+              <option value="ingenieur">École d'ingénieur</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Spécialité / Filière</label>
+            <input type="text" id="specialite" placeholder="ex : Informatique, Marketing, Droit…" />
+          </div>
+          <div class="form-group">
+            <label>Année de fin</label>
+            <input type="number" id="annee_fin" placeholder="2025" min="2024" max="2030" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Recherche de stage -->
+      <div class="form-card">
+        <h3>Recherche de stage</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Secteur visé</label>
+            <select id="secteur_vise">
+              <option value="">Choisir…</option>
+              <option value="tech">Tech & Dev</option>
+              <option value="marketing">Marketing</option>
+              <option value="finance">Finance</option>
+              <option value="design">Design / UX</option>
+              <option value="rh">Ressources Humaines</option>
+              <option value="juridique">Juridique</option>
+              <option value="sante">Santé</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Durée souhaitée</label>
+            <select id="duree_souhaitee">
+              <option value="">Choisir…</option>
+              <option value="1-2">1–2 mois</option>
+              <option value="3-4">3–4 mois</option>
+              <option value="5-6">5–6 mois</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Disponibilité (date de début)</label>
+          <input type="date" id="disponibilite" />
+        </div>
+        <div class="form-group">
+          <label>Mobilité géographique</label>
+          <div class="checkbox-group">
+            <label class="checkbox-label"><input type="checkbox" id="mob_local" /> Ma ville</label>
+            <label class="checkbox-label"><input type="checkbox" id="mob_cameroun" /> Tout le Cameroun</label>
+            <label class="checkbox-label"><input type="checkbox" id="mob_remote" /> Remote / Télétravail</label>
+            <label class="checkbox-label"><input type="checkbox" id="mob_inter" /> International</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compétences -->
+      <div class="form-card">
+        <h3> Compétences</h3>
+        <div class="form-group">
+          <label>Compétences clés</label>
+          <div class="skills-input-area">
+            <div class="skills-tags" id="skills-display"></div>
+            <div class="skill-add-row">
+              <input type="text" id="skill-input" placeholder="ex : Python, Photoshop, Excel… (Entrée pour ajouter)" onkeydown="addSkillOnEnter(event)" />
+              <button class="btn-add-skill" onclick="addSkill()">+ Ajouter</button>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Langues</label>
+          <input type="text" id="langues" placeholder="ex : Anglais (C1), Français (natif), Espagnol (B2)…" />
+        </div>
+      </div>
+
+      <!-- Présentation -->
+      <div class="form-card">
+        <h3> Présentation</h3>
+        <div class="form-group">
+          <label>Bio / Présentation courte</label>
+          <textarea id="bio" rows="4" placeholder="Décris-toi en quelques mots : tes projets, ta motivation, tes ambitions…"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Lien LinkedIn</label>
+            <input type="url" id="linkedin" placeholder="https://linkedin.com/in/..." />
+          </div>
+          <div class="form-group">
+            <label>Portfolio / GitHub</label>
+            <input type="url" id="portfolio" placeholder="https://…" />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-save" onclick="saveProfil()">Sauvegarder mon profil</button>
+        <span class="save-status" id="save-status"></span>
+      </div>
+    </section>
+
+    <aside class="profil-sidebar">
+      <div class="sidebar-card">
+        <h3>Mes favoris</h3>
+        <div id="favoris-list">
+          <p class="sidebar-hint">Aucune offre sauvegardée pour l'instant.</p>
+        </div>
+        <a href="offres.html" class="see-all" style="display:block;margin-top:12px;">Voir les offres →</a>
+      </div>
+
+      <div class="sidebar-card">
+        <h3> Offres recommandées</h3>
+        <div id="reco-list">
+          <p class="sidebar-hint">Complète ton profil pour obtenir des recommandations personnalisées.</p>
+        </div>
+      </div>
+
+      <div class="sidebar-card sidebar-tips">
+        <h3>Conseils</h3>
+        <ul class="tips-list">
+          <li>Un profil complet augmente tes chances de 60%</li>
+          <li>Mets à jour ta disponibilité régulièrement</li>
+          <li>Ajoute ton LinkedIn pour être contacté directement</li>
+          <li>Liste tes compétences avec précision</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-card sidebar-stats-card">
+        <h3> Votre activité</h3>
+        <div class="mini-stats">
+          <div class="mini-stat"><strong id="fav-count">0</strong><span>favoris</span></div>
+          <div class="mini-stat"><strong>0</strong><span>candidatures</span></div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <footer class="footer">
+    <div class="footer-logo">Stage<span>Cam</span></div>
+    <p>© 2025 StageCam — Plateforme de stage au Cameroun.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/offres.js"></script>
+  <script>
+    let userSkills = [];
+
+    function loadProfil() {
+      const p = JSON.parse(localStorage.getItem('profil') || '{}');
+      const fields = ['prenom','nom','email','telephone','ville','ecole','niveau','specialite','annee_fin','secteur_vise','duree_souhaitee','disponibilite','langues','bio','linkedin','portfolio'];
+      fields.forEach(f => { if (p[f] && document.getElementById(f)) document.getElementById(f).value = p[f]; });
+      if (p.skills) { userSkills = p.skills; renderSkills(); }
+      if (p.mob_local) document.getElementById('mob_local').checked = true;
+      if (p.mob_cameroun) document.getElementById('mob_cameroun').checked = true;
+      if (p.mob_remote) document.getElementById('mob_remote').checked = true;
+      if (p.mob_inter) document.getElementById('mob_inter').checked = true;
+      updateDisplay(p);
+      loadFavoris();
+      loadRecos(p);
+    }
+
+    function updateDisplay(p) {
+      const name = [p.prenom, p.nom].filter(Boolean).join(' ') || 'Mon profil';
+      document.getElementById('profil-name-display').textContent = name;
+      document.getElementById('avatar-display').textContent = (p.prenom || '?').charAt(0).toUpperCase();
+      const filled = ['prenom','nom','email','ecole','secteur_vise','bio','specialite','linkedin'].filter(f => p[f]).length;
+      const pct = Math.round((filled / 8) * 100);
+      document.getElementById('completion-badge').textContent = `${pct}% complété`;
+      const bar = document.getElementById('completion-bar');
+      if (bar) bar.style.width = pct + '%';
+    }
+
+    function saveProfil() {
+      const fields = ['prenom','nom','email','telephone','ville','ecole','niveau','specialite','annee_fin','secteur_vise','duree_souhaitee','disponibilite','langues','bio','linkedin','portfolio'];
+      const p = {};
+      fields.forEach(f => { const el = document.getElementById(f); if (el) p[f] = el.value; });
+      p.skills = userSkills;
+      p.mob_local = document.getElementById('mob_local').checked;
+      p.mob_cameroun = document.getElementById('mob_cameroun').checked;
+      p.mob_remote = document.getElementById('mob_remote').checked;
+      p.mob_inter = document.getElementById('mob_inter').checked;
+      localStorage.setItem('profil', JSON.stringify(p));
+      updateDisplay(p);
+      const status = document.getElementById('save-status');
+      status.textContent = 'Profil sauvegardé !';
+      setTimeout(() => status.textContent = '', 3000);
+    }
+
+    function addSkill() {
+      const input = document.getElementById('skill-input');
+      const val = input.value.trim();
+      if (val && !userSkills.includes(val)) { userSkills.push(val); renderSkills(); }
+      input.value = '';
+    }
+    function addSkillOnEnter(e) { if (e.key === 'Enter') { e.preventDefault(); addSkill(); } }
+    function removeSkill(s) { userSkills = userSkills.filter(x => x !== s); renderSkills(); }
+    function renderSkills() {
+      document.getElementById('skills-display').innerHTML = userSkills.map(s =>
+        `<span class="skill-tag removable">${s} <button onclick="removeSkill('${s}')">×</button></span>`
+      ).join('');
+    }
+
+    function loadFavoris() {
+      const favoris = JSON.parse(localStorage.getItem('favoris') || '[]');
+      document.getElementById('fav-count').textContent = favoris.length;
+      const container = document.getElementById('favoris-list');
+      if (!favoris.length) { container.innerHTML = '<p class="sidebar-hint">Aucune offre sauvegardée.</p>'; return; }
+      const offres = favoris.map(id => offresData.find(o => o.id === id)).filter(Boolean);
+      container.innerHTML = offres.map(o => `
+        <a href="detail.html?id=${o.id}" class="similar-card">
+          <strong>${o.titre}</strong>
+          <span>${o.entreprise} · ${o.ville}</span>
+        </a>
+      `).join('');
+    }
+
+    function loadRecos(p) {
+      if (!p.secteur_vise) return;
+      const recos = offresData.filter(o => o.secteur === p.secteur_vise).slice(0, 3);
+      document.getElementById('reco-list').innerHTML = recos.map(o => `
+        <a href="detail.html?id=${o.id}" class="similar-card">
+          <strong>${o.titre}</strong>
+          <span>${o.entreprise} · ${o.ville}</span>
+        </a>
+      `).join('') || '<p class="sidebar-hint">Aucune recommandation pour ce secteur.</p>';
+    }
+
+    document.addEventListener('DOMContentLoaded', loadProfil);
+  </script>
+</body>
+</html>
